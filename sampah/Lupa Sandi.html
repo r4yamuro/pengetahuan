@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reset Password</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('ori.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    .logo-top-right {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 100px;
+      height: auto;
+      z-index: 10;
+    }
+
+    .reset-container {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .reset-container h2 {
+      color: #3498db;
+      margin-bottom: 20px;
+    }
+
+    .reset-container p {
+      font-size: 14px;
+      margin-bottom: 20px;
+      color: #555;
+    }
+
+    .reset-container input[type="email"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .reset-container button {
+      width: 100%;
+      padding: 12px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .reset-container button:hover {
+      background: #2980b9;
+    }
+
+    .back-link {
+      margin-top: 15px;
+      display: block;
+      font-size: 14px;
+      color: #3498db;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Logo Ombudsman di pojok kanan atas -->
+  <img src="ombudsman-removebg-preview.png" alt="Logo Ombudsman" class="logo-top-right" />
+
+  <div class="reset-container">
+    <h2>Reset Password</h2>
+    <p>Masukkan email Anda untuk menerima instruksi reset password.</p>
+    <input type="email" id="resetEmail" placeholder="Email Anda" required />
+    <button onclick="submitReset()">Kirim</button>
+    <a href="halaman login baru.html" class="back-link">← Kembali ke Login</a>
+  </div>
+
+  <script>
+    function submitReset() {
+      const email = document.getElementById('resetEmail').value;
+      if (!email) {
+        alert("Silakan isi email terlebih dahulu.");
+        return;
+      }
+
+      // Di sini bisa dihubungkan ke Google Apps Script atau sistem backend Anda
+      alert("Jika email ditemukan, instruksi reset akan dikirim. (Simulasi)");
+    }
+  </script>
+
+</body>
+</html>

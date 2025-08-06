@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login AMAN</title>
+
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      align-items: center;
+      justify-content: center;
+      background: url('background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      padding: 20px;
+      position: relative;
+    }
+
+    .top-logo {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 120px;
+      z-index: 10;
+    }
+
+    .container {
+      display: flex;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      max-width: 900px;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+
+    .container:hover {
+      transform: scale(1.01);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .left {
+      background: #f2f6fc;
+      padding: 50px;
+      width: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .left img {
+      width: 150px;
+      margin-bottom: 20px;
+    }
+
+    .left h1 {
+      font-size: 36px;
+      color: #1c3faa;
+      margin-bottom: 10px;
+    }
+
+    .left p {
+      font-size: 14px;
+      color: #4a4a4a;
+    }
+
+    .right {
+      padding: 40px;
+      width: 50%;
+    }
+
+    .right h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #1e1e1e;
+    }
+
+    .right p {
+      font-size: 14px;
+      margin-bottom: 30px;
+      color: #555;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .form-group i {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      color: #3498db;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 10px 10px 35px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background: #f9f9f9;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #2962ff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #0039cb;
+    }
+
+    .options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .options a {
+      color: #2962ff;
+      text-decoration: none;
+    }
+
+    .options input {
+      margin-right: 5px;
+    }
+
+    .loading-spinner {
+      display: none;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .loading-spinner i {
+      font-size: 24px;
+      color: #3498db;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .left, .right {
+        width: 100%;
+        padding: 30px;
+      }
+
+      .left img {
+        width: 100px;
+      }
+
+      .top-logo {
+        width: 90px;
+        top: 10px;
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <img src="ombudsman-removebg-preview.png" alt="Logo Ombudsman" class="top-logo" />
+
+  <div class="container">
+    <div class="left">
+      <img src="logo_aman-removebg-preview (1).png" alt="Logo AMAN" />
+      <h1>AMAN</h1>
+      <p>APLIKASI MANAJEMEN PENGETAHUAN</p>
+    </div>
+    <div class="right">
+      <h2>Login</h2>
+      <p>Silakan login untuk melanjutkan</p>
+      <form id="loginForm" name="login-form">
+        <div class="form-group">
+          <i class="fas fa-envelope"></i>
+          <input type="text" id="email" name="email" placeholder="pengguna" required />
+        </div>
+        <div class="form-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="password" name="password" placeholder="Masukkan kata sandi" required />
+        </div>
+        <button class="btn" type="submit">MASUK</button>
+        <div class="options">
+          <label><input type="checkbox" /> Ingat saya</label>
+          <a href="Lupa Sandi.html">Lupa kata sandi?</a>
+        </div>
+        <div class="loading-spinner" id="spinner">
+          <i class="fas fa-spinner"></i>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.forms['login-form'];
+    const spinner = document.getElementById('spinner');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      const validEmail = "user";
+      const validPassword = "12345";
+
+      if (email === validEmail && password === validPassword) {
+        spinner.style.display = 'block';
+
+        fetch('https://script.google.com/macros/s/AKfycbx4dAZvb_BuHAJOnJ0_lTlzHMj8BFMIuLX-Ro8sJrj9SM2MGlYEPF0ERi_qAZELCUWmjA/exec', {
+          method: 'POST',
+          body: new FormData(form)
+        })
+        .then(response => {
+          console.log('Success!', response);
+          window.location.href = "../navbar/nyobanavbar.html";
+        })
+        .catch(error => {
+          console.error('Error!', error.message);
+          spinner.style.display = 'none';
+          alert("Terjadi kesalahan. Coba lagi.");
+        });
+      } else {
+        alert("Email atau password salah!");
+      }
+    });
+  </script>
+</body>
+</html>
